@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nocturne — Writer Profile &amp; Poetry Archive</title>
+  <style>
+    :root {
+      --bg: #180507;
+      --bg-velvet: radial-gradient(circle at top, #2b090d 0%, #180507 58%, #0e0204 100%);
+      --card: #24080c;
+      --card-soft: #310c11;
+      --border: #4d161d;
+      --text: #f7f1ef;
+      --muted: #d2b9b5;
+      --accent-gold: #e3c48d;
+      --accent-crimson-banner: linear-gradient(90deg, #2a090e, #4a1119, #2a090e);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-velvet);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 24px 16px 64px;
+    }
+
+    .topbar {
+      max-width: 960px;
+      margin: 0 auto 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Writer Profile Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .author-photo-slot {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+    }
+
+    .author-photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .eyebrow {
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 34px;
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .bio {
+      color: var(--muted);
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: system-ui, sans-serif;
+    }
+
+    .btn {
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .btn-primary {
+      background: var(--accent-gold);
+      color: #1c080b;
+      border-color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    /* Countdown */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: normal;
+    }
+
+    .section-meta {
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .countdown-card {
+      background: #f2e4cc;
+      color: #21070b;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .countdown-title {
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+      font-family: system-ui, sans-serif;
+    }
+
+    .timer-box {
+      background: #fcf6eb;
+      border-radius: 8px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .timer-num {
+      font-size: 22px;
+      font-weight: 700;
+      display: block;
+    }
+
+    .timer-label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #633339;
+    }
+
+    .dark-btn {
+      background: #21070b;
+      color: #f7f1ef;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: system-ui, sans-serif;
+    }
+
+    /* Daily Spotlight & News */
+    .sub-card {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      font-family: system-ui, sans-serif;
+    }
+
+    .spotlight-quote {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      color: var(--text);
+      margin: 6px 0;
+    }
+
+    .spotlight-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .news-date {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    .news-headline {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .news-body {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Teaser Banner & Past Poetry Archive */
+    .banner-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 16px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-gold);
+      background: var(--accent-crimson-banner);
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-family: system-ui, sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .archive-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .archive-card {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      font-family: system-ui, sans-serif;
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .archive-cover-slot {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .archive-cover-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .archive-title {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .archive-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .excerpt-box {
+      background: var(--card);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-family: Georgia, serif;
+      font-size: 14px;
+      white-space: pre-line;
+      color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+      .hero,
+      .archive-card {
+        grid-template-columns: 1fr;
+      }
+      .author-photo-slot {
+        max-width: 180px;
+      }
+      .archive-cover-slot {
+        max-width: 150px;
+      }
+      .timer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <span>NOCTURNE</span>
+    <span>WRITER &amp; POET</span>
+  </header>
+
+  <main class="container">
+    <!-- 1. Official Writer Profile -->
+    <section class="panel hero">
+      <div class="author-photo-slot" id="author-photo">
+        <span>Profile Pic<br/>profilepic.png</span>
+      </div>
+      <div>
+        <div class="eyebrow">OFFICIAL WRITER PROFILE • POET &amp; AUTHOR</div>
+        <h1>Nocturne</h1>
+        <p class="bio">
+          i used to love to people-watch, now people just watch me... (new book next year..?)
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#poetry-archive">Poetry Collections (3)</a>
+          <a class="btn" href="#spotlight">Daily Line</a>
+          <a class="btn" href="#updates">Latest News</a>
+          <a class="btn" href="#countdown">Next Release</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Unannounced Project Countdown -->
+    <section class="panel" id="countdown">
+      <div class="section-head">
+        <h2 class="section-title">Countdown</h2>
+        <span class="section-meta" id="release-label">Announcement coming soon</span>
+      </div>
+      <div class="countdown-card">
+        <div class="countdown-title">the devil is coming...</div>
+        <div class="timer-grid">
+          <div class="timer-box"><span class="timer-num" id="days">00</span><span class="timer-label">Days</span></div>
+          <div class="timer-box"><span class="timer-num" id="hours">00</span><span class="timer-label">Hours</span></div>
+          <div class="timer-box"><span class="timer-num" id="minutes">00</span><span class="timer-label">Minutes</span></div>
+          <div class="timer-box"><span class="timer-num" id="seconds">00</span><span class="timer-label">Seconds</span></div>
+        </div>
+        <button class="dark-btn" type="button" onclick="alert('Replace this with a sign-up or social link for updates!')">
+          Follow for Updates ↗
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. Daily Quote / Line Spotlight -->
+    <section class="panel" id="spotlight">
+      <div class="section-head">
+        <h2 class="section-title">Daily Line Spotlight</h2>
+        <span class="section-meta" id="today-date"></span>
+      </div>
+      <div class="sub-card">
+        <div class="eyebrow">FROM THE ARCHIVE</div>
+        <div class="spotlight-quote" id="quote-text"></div>
+        <div class="spotlight-note" id="quote-note">Updates automatically every day</div>
+        <button class="btn" type="button" onclick="randomQuote()">Random Line</button>
+      </div>
+    </section>
+
+    <!-- 4. Latest News -->
+    <section class="panel" id="updates">
+      <div class="section-head">
+        <h2 class="section-title">Latest News</h2>
+        <span class="section-meta">1 update</span>
+      </div>
+      <div class="sub-card">
+        <div class="news-date">ANNOUNCEMENT</div>
+        <div class="news-headline">Currently working on something new</div>
+        <p class="news-body">
+          While the next project is still under wraps, you can explore all three released poetry collections below.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. Banner to Poetry Archive -->
+    <a class="banner-btn" href="#poetry-archive">EXPLORE THE POETRY ARCHIVE ↗</a>
+
+    <!-- 6. Previous Poetry Collections Archive -->
+    <section class="panel" id="poetry-archive">
+      <div class="section-head">
+        <h2 class="section-title">Poetry Collections</h2>
+        <span class="section-meta">3 collections</span>
+      </div>
+      <div class="archive-grid" id="poetry-list"></div>
+    </section>
+  </main>
+
+  <script>
+    // Put all image files (like "profilepic.png", "nocturnes.png", "damned.png", "black-blossoms.png")
+    // in the same folder as index.html
+    const profileConfig = {
+      name: "Nocturne",
+      profilePic: "profilepic.png"
+    };
+
+    if (profileConfig.profilePic) {
+      const authorPhotoEl = document.getElementById("author-photo");
+      const img = document.createElement("img");
+      img.src = profileConfig.profilePic;
+      img.alt = `${profileConfig.name} profile picture`;
+      img.onerror = () => {
+        authorPhotoEl.innerHTML = `<span>Profile Pic<br/>${profileConfig.profilePic}</span>`;
+      };
+      authorPhotoEl.innerHTML = "";
+      authorPhotoEl.appendChild(img);
+    }
+
+    // Change this target date when you're ready to count down to an announcement or drop
+    const targetDate = new Date(2027, 0, 10, 12, 0, 0).getTime();
+    document.getElementById("release-label").textContent =
+      "Target: " + new Date(targetDate).toLocaleDateString(undefined, { dateStyle: "medium" });
+
+    function updateTimer() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    // Replace these sample lines with quotes from your poetry collections
+    const quotes = [
+      { line: "“you were the sun and the moon, a solar eclipse.”", note: "From nocturnes • Sample" },
+      { line: "“you never know how much you love somebody until they love somebody else.”", note: "From The Beautiful but Damned • Sample" },
+      { line: "“why do we fall for those who treat us like we're nothing at all?.”", note: "From BLACK BLOSSOMS, VIOLENT HEART • Sample" }
+    ];
+
+    const today = new Date();
+    document.getElementById("today-date").textContent =
+      today.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+
+    let currentIndex = today.getDate() % quotes.length;
+    function renderQuote(idx, labelNote) {
+      const item = quotes[idx];
+      document.getElementById("quote-text").textContent = item.line;
+      document.getElementById("quote-note").textContent = labelNote || item.note;
+    }
+    function randomQuote() {
+      currentIndex = (currentIndex + 1) % quotes.length;
+      renderQuote(currentIndex, "Randomly selected line");
+    }
+    renderQuote(currentIndex, "Updates automatically every day");
+
+    // Keep profilepic.png, nocturnes.png, damned.png, and black-blossoms.png in the same folder as index.html
+    const collections = [
+      {
+        title: "nocturnes",
+        coverUrl: "nocturnes.png",
+        description: "1st poetry collection (24 total poems). Released 2025-06-29.",
+        linkUrl: "https://drive.google.com/file/d/1bVUDm30u63Vqj6Ytx41wDQ8TiW8Y9zkz/view?usp=drive_link",
+        linkLabel: "Open Collection",
+        excerpts: [
+          "the end is a place we could have went",
+          "threw the match and watched it burn"
+        ]
+      },
+      {
+        title: "The Beautiful but Damned",
+        coverUrl: "damned.png",
+        description: "2nd poetry collection (26 total poems). Released 2025-08-29.",
+        linkUrl: "https://docs.google.com/document/d/1K-2g73TvpHrIOiTRXKIly9edxzpevxT7/edit?usp=drive_link&ouid=102290048125587222097&rtpof=true&sd=true",
+        linkLabel: "Open Collection",
+        excerpts: [
+          "and maybe all of this pain will let me go when I learn to let go",
+          "did the stars stop shining? am i frozen in time?"
+        ]
+      },
+      {
+        title: "BLACK BLOSSOMS, VIOLENT HEART",
+        coverUrl: "black-blossoms.png",
+        description: "3rd poetry collection (40 total poems). Released 2026-05-07.",
+        linkUrl: "https://docs.google.com/document/d/1FLWb08pxSr0VbPSPcgOtpMIyCPR3z-aX/edit?usp=drive_link&ouid=102290048125587222097&rtpof=true&sd=true",
+        linkLabel: "Open Collection",
+        excerpts: [
+          "some lockets can only be opened once",
+          "i've been alchemical ever since fifteen",
+          "i love you more than you'll ever love me",
+          "do you ever have one of those days, where you just don't know why you're crying?"
+        ]
+      }
+    ];
+
+    const poetryContainer = document.getElementById("poetry-list");
+    collections.forEach((col, cIdx) => {
+      let excerptIdx = 0;
+      const card = document.createElement("div");
+      card.className = "archive-card";
+
+      const coverHtml = col.coverUrl
+        ? `<img src="${col.coverUrl}" alt="${col.title} cover art" onerror="this.parentElement.innerHTML='<span>Cover Art<br/>${col.title}</span>'" />`
+        : `<span>Cover Art<br/>${col.title}</span>`;
+
+      const linkHtml = col.linkUrl
+        ? `<a class="btn" href="${col.linkUrl}" target="_blank" rel="noopener noreferrer">${col.linkLabel} ↗</a>`
+        : "";
+
+      card.innerHTML = `
+        <div class="archive-cover-slot">${coverHtml}</div>
+        <div>
+          <div class="eyebrow">POETRY COLLECTION</div>
+          <div class="archive-title">${col.title}</div>
+          <p class="archive-desc">${col.description}</p>
+          <div class="excerpt-box" id="excerpt-${cIdx}">${col.excerpts[0]}</div>
+          <div class="btn-row">
+            <button class="btn" type="button" id="next-excerpt-${cIdx}">Next Excerpt</button>
+            ${linkHtml}
+          </div>
+        </div>
+      `;
+      poetryContainer.appendChild(card);
+
+      document.getElementById(`next-excerpt-${cIdx}`).addEventListener("click", () => {
+        excerptIdx = (excerptIdx + 1) % col.excerpts.length;
+        document.getElementById(`excerpt-${cIdx}`).textContent = col.excerpts[excerptIdx];
+      });
+    });
+  </script>
+</body>
+</html>
